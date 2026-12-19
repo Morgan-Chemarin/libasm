@@ -22,7 +22,7 @@ Les registres : variables dans le CPU sur 64 bits (la plupart) rax, rbx, rcx, rd
 - écraser librement **rax**, **rcx**, **rdx**, **rsi**, **rdi**, **r8-r11**
 - restaurer avant de return **rbx**, **rbp**, **r12-r15**
 
-![sous parti registre](image.png)
+![sous parti registre](image-sous-registre.png)
 utile pour ecrire dans un char qui fait 1 octet ( 8 bits soit un al ou ah).
 
 ---
@@ -52,4 +52,19 @@ mov byte [], byte [] = error
 [rdi] = lire la mémoire = est une adresse, va voir ce qu’il y a à cet endroit
 rdi = lire la valeur du registre
 
-![alt text](image-1.png)
+![alt text](image-mov-mem.png)
+
+**strcmp**
+
+movzx eax, byte [rdi + rdx]
+
+## CALL ( strdup )
+
+valeur sauvegardé que s'il y a un **CALL** entre ssa creation et sa derniere utilisation
+
+*Exemple :* ft_strlen renvoi len dans rax qui est directement appelé dans malloc **donc pas de sauvegarde**.
+A contrario *s* est créée à l'entré et utilisé jusqu'a la fin **donc sauvegarde**
+
+![alt text](image-stack-rsp.png)
+
+**Solution** : (pour call strcpy sans désaligner la stack) - **mov rsi, [rsp]** et pop apres le call pour garder un alignement lors du call 

@@ -1,7 +1,7 @@
 NAME    = libasm.a
-SRCS    = ft_strlen.s ft_strcpy.s ft_strcmp.s
+SRCS    = ft_strlen.s ft_strcpy.s ft_strcmp.s ft_strdup.s
 OBJS    = $(SRCS:.s=.o)
-TESTS	= test_strlen test_strcpy test_strcmp
+TESTS	= test_strlen test_strcpy test_strcmp test_strdup
 
 AS	= nasm
 ASFLAGS	= -f elf64
@@ -28,7 +28,11 @@ test_strcmp: $(NAME) main_strcmp.c libasm.h
 	$(CC) $(CFLAGS) main_strcmp.c -L. -lasm -o $@
 	./$@
 
-test: test_strlen test_strcpy test_strcmp
+test_strdup: $(NAME) main_strdup.c libasm.h
+	$(CC) $(CFLAGS) main_strdup.c -L. -lasm -o $@
+	./$@
+
+test: test_strlen test_strcpy test_strcmp test_strdup
 
 clean:
 	rm -f $(OBJS)
@@ -38,4 +42,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re test test_strlen test_strcpy test_strcmp
+.PHONY: all clean fclean re test test_strlen test_strcpy test_strcmp test_strdup
