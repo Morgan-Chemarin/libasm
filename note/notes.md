@@ -54,6 +54,8 @@ rdi = lire la valeur du registre
 
 ![alt text](image-mov-mem.png)
 
+**un registre n'a pas « une adresse ». Il contient un nombre, et c'est toi qui décides de l'utiliser comme adresse en le mettant entre crochets.**
+
 **strcmp**
 
 movzx eax, byte [rdi + rdx]
