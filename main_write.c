@@ -29,13 +29,13 @@ static void	check(int fd, const void *buf, size_t n, const char *label)
 int	main(void)
 {
 	check(-1, "x", 1, "test");
-	// int	fd = open("/dev/null", O_WRONLY);
+	int	fd = open("/dev/null", O_WRONLY);
 
-	// close(fd);
-	// check(1, "Hi\n", 3, "ecran");
-	// check(-1, "x", 1, "fd -1");
-	// check(fd, "x", 1, "fd ferme");
-	// check(1, NULL, 1, "buf NULL");
-	// check(1, "x", 0, "count 0");
+	close(fd);
+	check(1, "Hi\n", 3, "ecran");
+	check(-1, "x", 1, "fd -1");
+	check(fd, "x", 1, "fd ferme");
+	check(1, NULL, 1, "buf NULL");
+	check(1, "x", 0, "count 0");
 	return (g_fail);
 }
